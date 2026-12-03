@@ -28,7 +28,7 @@
   if (!d.showModal) return;
   var im = d.querySelector('img'), sv = d.querySelector('.sv'), cp = d.querySelector('.cap'), ct = d.querySelector('.cnt'),
     L = d.querySelector('.nav.l'), R = d.querySelector('.nav.r');
-  var rtl = getComputedStyle(document.documentElement).direction === 'rtl', list = [], idx = 0;
+  var rtl = getComputedStyle(document.documentElement).direction === 'rtl', list = [], idx = 0, tabs = [];
   L.setAttribute('aria-label', rtl ? T[3] : T[2]); R.setAttribute('aria-label', rtl ? T[2] : T[3]);
   function ok(i) {
     if (i.tagName.toLowerCase() === 'svg') {
@@ -45,7 +45,7 @@
   function mark() { document.querySelectorAll('img,svg[role="img"]').forEach(function (i) { if (ok(i)) i.classList.add('lbz'); }); }
   function show(n) {
     idx = (n + list.length) % list.length;
-    var g = list[idx], f = g.closest('figure'), c = f && f.querySelector('figcaption');
+    var g = list[idx], f = g.lbFig || g.closest('figure'), c = f && f.querySelector('figcaption');
     if (g.tagName.toLowerCase() === 'svg') {
       var k = g.cloneNode(true); k.removeAttribute('aria-labelledby'); k.querySelectorAll('[id]').forEach(function (n) { n.removeAttribute('id'); });
       k.removeAttribute('style'); sv.innerHTML = ''; sv.appendChild(k); sv.hidden = false; im.hidden = true; im.removeAttribute('src');
@@ -62,10 +62,18 @@
     var scope = i.closest('[data-gallery]') || document;
     list = Array.prototype.filter.call(scope.querySelectorAll('img,svg[role="img"]'), ok);
     var n = list.indexOf(i); if (n < 0) return;
+    /* A figure that switches one image between several (buttons with data-src): browse all of them */
+    var fig = i.closest('figure');
+    tabs = fig ? Array.prototype.slice.call(fig.querySelectorAll('button[data-src]')) : [];
+    if (tabs.length) {
+      list = tabs.map(function (t) { var m = new Image(); m.setAttribute('data-big', t.getAttribute('data-src')); m.alt = t.getAttribute('data-alt') || ''; m.lbFig = fig; return m; });
+      n = Math.max(0, tabs.findIndex(function (t) { return t.getAttribute('aria-pressed') === 'true'; }));
+    }
     show(n); L.hidden = R.hidden = list.length < 2; d.showModal();
   });
   L.addEventListener('click', goLeft); R.addEventListener('click', goRight);
   d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('.x')) d.close(); });
+  d.addEventListener('close', function () { if (tabs[idx]) tabs[idx].click(); tabs = []; });
   d.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowLeft') { e.preventDefault(); goLeft(); } else if (e.key === 'ArrowRight') { e.preventDefault(); goRight(); }
   });
