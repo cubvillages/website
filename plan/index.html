@@ -586,7 +586,7 @@ function fb(){var a=document.createElement('textarea');a.value=u;a.style.positio
 b.addEventListener('click',function(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,fb)}else fb()});})();
 
 </script>
-<script src="/assets/lightbox.js" defer></script>
+<script src="/assets/lightbox.js?v=2" defer></script>
 <script>document.querySelectorAll('[data-gallery] img[role="button"]').forEach(function(img){img.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();img.click();}});});</script>
 <script>(function(){var image=document.getElementById('micro-render-image'),stage=image.parentNode,tabs=[].slice.call(stage.querySelectorAll('[data-render]')),cur=0,rtl=document.documentElement.dir==='rtl';function show(i){cur=(i+tabs.length)%tabs.length;image.src=tabs[cur].dataset.src;image.alt=tabs[cur].dataset.alt;tabs.forEach(function(t,n){t.setAttribute('aria-pressed',String(n===cur));});}tabs.forEach(function(t,n){t.addEventListener('click',function(){show(n);});});stage.querySelectorAll('[data-step]').forEach(function(a){a.addEventListener('click',function(){show(cur+Number(a.dataset.step));});});var x=null;image.addEventListener('touchstart',function(e){x=e.touches[0].clientX;},{passive:true});image.addEventListener('touchend',function(e){if(x===null)return;var d=e.changedTouches[0].clientX-x;x=null;if(Math.abs(d)>40)show(cur+((d>0)===rtl?1:-1));},{passive:true});})();</script>
 </body></html>
