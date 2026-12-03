@@ -193,6 +193,8 @@ figure.doc.full{margin:12px 0 0;max-width:460px}
 <script src="/assets/to-top.js" defer></script>
 <script src="/assets/lightbox.js?v=3" defer></script>
 <link rel="stylesheet" href="/assets/site-scale.css">
+<style id="navfix">.mobonly{display:none}@media (max-width:1000px){.mobonly{display:inline!important}.navdd-m{display:none!important}.navdd.open .navdd-m{display:flex!important}.navdd-t{justify-content:space-between}.navdd-t svg{display:inline!important;width:14px;height:14px}.navdd.open .navdd-t svg{transform:rotate(180deg)}}</style>
+<script id="navfix-js">document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.navdd-t');if(t&&window.matchMedia('(max-width:1000px)').matches){e.preventDefault();e.stopPropagation();t.parentElement.classList.toggle('open');}},true);</script>
 </head><body>
 <div dir="ltr" style="font-family: 'Heebo', system-ui, sans-serif; font-weight: 600; color: #3B1D12; background: #FFF4D6; font-size: 18px; line-height: 1.6; width: 100%">
 
@@ -209,11 +211,13 @@ figure.doc.full{margin:12px 0 0;max-width:460px}
 <a href="/en/projects/" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">Projects</a>
 <a href="/en/#team" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">Team</a>
 <a href="/en/#donors" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">Donors</a>
+<a href="/en/volunteer/" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">Volunteer</a>
 </div></div>
 <a href="/en/plan/" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #B8451F; text-decoration: none; white-space: nowrap">Regional Councils Plan</a>
+<div class="navdd"><a class="navdd-t" href="/en/#demolitions" aria-haspopup="true" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">Villages <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></a><div class="navdd-m">
 <a href="/en/#demolitions" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">Demolitions</a>
 <a href="/en/history/" aria-current="page" style="padding: 12px 7px; font-size: 15px; font-weight: 800; color: #B8451F; text-decoration: none; white-space: nowrap">History</a>
-<a href="/en/#social" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">Follow us</a>
+</div></div>
 <a href="/en/#contact" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">Contact</a>
 </nav>
 <div style="display: flex; align-items: center; gap: 6px; flex: none">

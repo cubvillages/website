@@ -69,6 +69,8 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:8px}
 <script src="/assets/a11y.js" defer></script>
 <script src="/assets/to-top.js" defer></script>
 <link rel="stylesheet" href="/assets/site-scale.css">
+<style id="navfix">.mobonly{display:none}@media (max-width:1000px){.mobonly{display:inline!important}.navdd-m{display:none!important}.navdd.open .navdd-m{display:flex!important}.navdd-t{justify-content:space-between}.navdd-t svg{display:inline!important;width:14px;height:14px}.navdd.open .navdd-t svg{transform:rotate(180deg)}}</style>
+<script id="navfix-js">document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.navdd-t');if(t&&window.matchMedia('(max-width:1000px)').matches){e.preventDefault();e.stopPropagation();t.parentElement.classList.toggle('open');}},true);</script>
 </head>
 <body>
 <div dir="rtl" style="font-family: 'Noto Sans Arabic', 'Heebo', system-ui, sans-serif; color: #3B1D12; background: #FFFFFF; line-height: 1.55">
@@ -80,19 +82,22 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:8px}
 <span class="hdrname" style="font-size: 15px; font-weight: 700; line-height: 1.25; white-space: nowrap">المجلس من أجل القرى<br>البدوية غير المعترف بها</span>
 </a>
 <nav id="navlinks" class="navlinks" aria-label="التنقل الرئيسي" style="display: flex; flex-wrap: nowrap; align-items: center; gap: 0">
-<div class="navdd"><a class="navdd-t" href="#about" aria-haspopup="true" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">عن المجلس <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></a><div class="navdd-m">
-<a href="#vision" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">الرؤية</a>
-<a href="#goals" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">الأهداف</a>
+<div class="navdd"><a class="navdd-t" href="/ar/#about" aria-haspopup="true" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">عن المجلس <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></a><div class="navdd-m">
+<a href="/ar/#vision" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">الرؤية</a>
+<a href="/ar/#goals" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">الأهداف</a>
 <a href="/ar/projects/" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">المشاريع</a>
-<a href="#team" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">الطاقم</a>
-<a href="#donors" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">المتبرعون</a>
+<a href="/ar/#team" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">الطاقم</a>
+<a href="/ar/#donors" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">المتبرعون</a>
+<a href="/ar/volunteer/" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">التطوع</a>
 </div></div>
 <a href="/ar/plan/" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #B8451F; text-decoration: none; white-space: nowrap">خطة المجالس الإقليمية</a>
-<a href="#demolitions" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">الهدم</a>
+<div class="navdd"><a class="navdd-t" href="/ar/mapping/" aria-haspopup="true" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">القرى <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></a><div class="navdd-m">
 <a href="/ar/mapping/" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">خريطة الأوامر</a>
+<a href="/ar/#demolitions" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">الهدم</a>
 <a href="/ar/history/" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">التاريخ</a>
-<a href="#social" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">تابعونا</a>
-<a href="#contact" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">اتصل بنا</a>
+</div></div>
+<a href="/ar/data/" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap"><span class="deskonly">معطيات</span><span class="mobonly">سلطة البدو بالأرقام</span></a>
+<a href="/ar/#contact" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">اتصل بنا</a>
 </nav>
 <div style="display: flex; align-items: center; gap: 6px; flex: none">
 <button type="button" class="navtoggle" aria-label="القائمة" aria-controls="navlinks" aria-expanded="false" id="navtoggle" style="align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; border-radius: 8px; background: transparent; color: #3B1D12; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>

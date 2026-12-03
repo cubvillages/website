@@ -30,6 +30,8 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:8px}
 <script src="/assets/a11y.js" defer></script>
 <script src="/assets/to-top.js" defer></script>
 <link rel="stylesheet" href="/assets/site-scale.css">
+<style id="navfix">.mobonly{display:none}@media (max-width:1000px){.mobonly{display:inline!important}.navdd-m{display:none!important}.navdd.open .navdd-m{display:flex!important}.navdd-t{justify-content:space-between}.navdd-t svg{display:inline!important;width:14px;height:14px}.navdd.open .navdd-t svg{transform:rotate(180deg)}}</style>
+<script id="navfix-js">document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.navdd-t');if(t&&window.matchMedia('(max-width:1000px)').matches){e.preventDefault();e.stopPropagation();t.parentElement.classList.toggle('open');}},true);</script>
 </head>
 <body>
 <div dir="rtl" style="font-family: 'Noto Sans Arabic', 'Heebo', system-ui, sans-serif; color: #3B1D12; background: #FFFFFF; line-height: 1.55">
@@ -47,12 +49,15 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:8px}
 <a href="/ar/projects/" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">المشاريع</a>
 <a href="/ar/#team" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">الطاقم</a>
 <a href="/ar/#donors" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">المتبرعون</a>
+<a href="/ar/volunteer/" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">التطوع</a>
 </div></div>
 <a href="/ar/plan/" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #B8451F; text-decoration: none; white-space: nowrap">خطة المجالس الإقليمية</a>
-<a href="/ar/#demolitions" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">الهدم</a>
+<div class="navdd"><a class="navdd-t" href="/ar/mapping/" aria-haspopup="true" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">القرى <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></a><div class="navdd-m">
 <a href="/ar/mapping/" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">خريطة الأوامر</a>
+<a href="/ar/#demolitions" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">الهدم</a>
 <a href="/ar/history/" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">التاريخ</a>
-<a href="/ar/#social" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">تابعونا</a>
+</div></div>
+<a href="/ar/data/" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap"><span class="deskonly">معطيات</span><span class="mobonly">سلطة البدو بالأرقام</span></a>
 <a href="/ar/#contact" style="padding: 12px 7px; font-size: 15px; font-weight: 500; color: #3B1D12; text-decoration: none; white-space: nowrap">اتصل بنا</a>
 </nav>
 <div style="display: flex; align-items: center; gap: 6px; flex: none">
