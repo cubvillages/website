@@ -329,5 +329,7 @@ im.addEventListener('click',function(e){e.stopPropagation();tog()});
 fb.addEventListener('click',function(e){e.stopPropagation();tog()});
 document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&isFs()&&d.open){d.classList.remove('fsmode')}});
 d.addEventListener('close',function(){leave()});
-})();</script></body>
+})();</script><script>(function(){var d=document.getElementById('lb');if(!d||!window.ResizeObserver)return;var im=d.querySelector('img'),navs=d.querySelectorAll('.nav');function centre(){if(!d.open)return;var r=im.getBoundingClientRect();if(!r.height)return;navs.forEach(function(n){for(var i=0;i<3;i++){var b=n.getBoundingClientRect();if(!b.height)return;n.style.top=(parseFloat(getComputedStyle(n).top)+r.top+r.height/2-b.top-b.height/2)+'px';}});}var ro=new ResizeObserver(function(){requestAnimationFrame(centre);});ro.observe(d);ro.observe(im);im.addEventListener('load',centre);window.addEventListener('resize',centre);})();</script>
+<style>#lb .x,#lb .fs,#lb .nav,#lb.fsmode .x,#lb.fsmode .fs{width:30px;height:30px;padding:0}#lb .x{font-size:20px;line-height:30px}#lb .nav svg{width:18px;height:18px}#lb .fs svg{width:17px;height:17px}</style>
+</body>
 </html>
