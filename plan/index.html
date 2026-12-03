@@ -186,6 +186,25 @@ section[id]{scroll-margin-top:12px}
 <style>html{scroll-behavior:smooth} :root{color-scheme:light}</style><script src="/assets/a11y.js" defer></script>
 <script src="/assets/to-top.js" defer></script><script src="/assets/restore-scroll.js"></script>
 <link rel="stylesheet" href="/assets/site-scale.css">
+<style id="micro-gallery">
+.micro-media{container-type:inline-size}
+.micro-stage{position:relative}
+.micro-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:8px}
+.micro-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;padding:7px 2px;border:1px solid #E6D8BB;border-radius:12px;background:#FFF;color:#3B1D12;font:700 12px/1.2 Heebo,sans-serif;font-family:inherit;font-weight:700;text-align:center;cursor:pointer}
+.micro-tabs svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.micro-tabs button[aria-pressed=true]{background:#2F6B2A;border-color:#2F6B2A;color:#FFF}
+.micro-arrow{position:absolute;top:calc(50% - 22px);width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.94);color:#3B1D12;box-shadow:0 2px 10px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.micro-arrow svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.micro-arrow.l{left:10px}.micro-arrow.r{right:10px}
+@media(hover:hover){.micro-arrow:hover{background:#F5B321}}
+.micro-tabs button:focus-visible,.micro-arrow:focus-visible{outline:3px solid #F5B321;outline-offset:2px}
+@container (min-width:640px){
+.micro-tabs{position:absolute;top:10px;left:8px;right:8px;margin:0;display:flex;justify-content:center;gap:6px}
+.micro-tabs button{flex-direction:row;gap:6px;min-height:40px;padding:8px 12px;border-radius:999px;font-size:15px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.22)}
+.micro-tabs svg{width:20px;height:20px}
+}
+@media(max-width:700px){.micro-arrow{width:36px;height:36px;top:calc(50% - 18px)}.micro-arrow.l{left:6px}.micro-arrow.r{right:6px}.micro-tabs button{font-size:11px}}
+</style>
 </head><body>
 
 <div dir="rtl" style="font-family: 'Heebo', system-ui, sans-serif; font-weight: 600; color: #3B1D12; background: #FFF4D6; font-size: 18px; line-height: 1.6; width: 100%">
@@ -361,8 +380,9 @@ section[id]{scroll-margin-top:12px}
 <h2 id="micro-title">הקצאת 150 אלף דונם ל-30 אלף נחלות בכפרים</h2>
 <div class="micro-grid">
 <div class="micro-media">
-<div class="micro-switch" role="group" aria-label="בחירת הדמיית נחלה"><button type="button" data-render="garden" aria-pressed="true" aria-label="הדמיה 1 — נחלה עם חממות">1</button><button type="button" data-render="sheep" aria-pressed="false" aria-label="הדמיה 2 — נחלה עם דיר כבשים">2</button></div>
-<figure class="micro-render" data-gallery="micro"><img id="micro-render-image" src="/assets/img/nahala-render-v2.jpg" alt="הדמיה של נחלה משפחתית עם בתים וחממות" width="1536" height="1024" loading="lazy"><figcaption>הדמיות להמחשה בלבד. כך בנתה המדינה את המושבים וזה עבד</figcaption></figure>
+<figure class="micro-render" data-gallery="micro"><div class="micro-stage"><img id="micro-render-image" src="/assets/img/nahala-render-v2.jpg" alt="הדמיה של נחלה משפחתית עם בתים וחממות" width="1536" height="1024" loading="lazy">
+<button type="button" class="micro-arrow l" data-step="1" aria-label="ההדמיה הבאה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="micro-arrow r" data-step="-1" aria-label="ההדמיה הקודמת"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<div class="micro-tabs" role="group" aria-label="בחירת הדמיית נחלה"><button type="button" data-render="garden" data-src="/assets/img/nahala-render-v2.jpg" data-alt="הדמיה של נחלה משפחתית עם בתים וחממות" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20v-8M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 14c0-4 3-6 7-6 0 4-3 6-7 6zM6 20h12"/></svg><span>חממות</span></button><button type="button" data-render="sheep" data-src="/assets/img/nahala-sheep-farm.webp" data-alt="הדמיה של נחלה משפחתית עם בתים ודיר כבשים" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h8a4 4 0 010 8H7a4 4 0 010-8zM17 7.5h3.5v3.5a2 2 0 01-3.5 0M8 16v4M14 16v4"/></svg><span>דיר</span></button><button type="button" data-render="agri" data-src="/assets/img/nahala-agrivoltaic.jpg" data-alt="הדמיה של נחלה משפחתית עם בתים וחקלאות מתחת ללוחות סולאריים" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14l2 9H3zM12 5v9M4 9.5h16M12 14v6M8 20h8"/></svg><span>אגרו-וולטאי</span></button><button type="button" data-render="tourism" data-src="/assets/img/nahala-tourism.jpg" data-alt="הדמיה של נחלה משפחתית עם בתים ומתחם תיירות בדואי" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19L12 5l9 14zM9 19l3-6 3 6"/></svg><span>תיירות</span></button><button type="button" data-render="garage" data-src="/assets/img/nahala-garage.jpg" data-alt="הדמיה של נחלה משפחתית עם בתים ומוסך" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17v-5l2-5h12l2 5v5H4zM4 12h16M7 17v2M17 17v2M7 14.5h1M16 14.5h1"/></svg><span>מוסך</span></button></div></div><figcaption>הדמיות להמחשה בלבד. כך בנתה המדינה את המושבים וזה עבד</figcaption></figure>
 <!-- Business photos retained for possible reuse: biz-greenhouse.jpg, biz-solar.jpg, biz-chickens.jpg, biz-tent.jpg, biz-welding.jpg. -->
 </div>
 <div class="micro-copy micro-facts">
@@ -568,7 +588,7 @@ b.addEventListener('click',function(){if(navigator.clipboard&&navigator.clipboar
 </script>
 <script src="/assets/lightbox.js" defer></script>
 <script>document.querySelectorAll('[data-gallery] img[role="button"]').forEach(function(img){img.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();img.click();}});});</script>
-<script>(function(){var image=document.getElementById('micro-render-image');var buttons=document.querySelectorAll('[data-render]');var renders={garden:['/assets/img/nahala-render-v2.jpg','הדמיה של נחלה משפחתית עם בתים וחממות'],sheep:['/assets/img/nahala-sheep-farm.webp','הדמיה של נחלה משפחתית עם בתים ודיר כבשים']};buttons.forEach(function(button){button.addEventListener('click',function(){var render=renders[button.dataset.render];image.src=render[0];image.alt=render[1];buttons.forEach(function(other){other.setAttribute('aria-pressed',String(other===button));});});});})();</script>
+<script>(function(){var image=document.getElementById('micro-render-image'),stage=image.parentNode,tabs=[].slice.call(stage.querySelectorAll('[data-render]')),cur=0,rtl=document.documentElement.dir==='rtl';function show(i){cur=(i+tabs.length)%tabs.length;image.src=tabs[cur].dataset.src;image.alt=tabs[cur].dataset.alt;tabs.forEach(function(t,n){t.setAttribute('aria-pressed',String(n===cur));});}tabs.forEach(function(t,n){t.addEventListener('click',function(){show(n);});});stage.querySelectorAll('[data-step]').forEach(function(a){a.addEventListener('click',function(){show(cur+Number(a.dataset.step));});});var x=null;image.addEventListener('touchstart',function(e){x=e.touches[0].clientX;},{passive:true});image.addEventListener('touchend',function(e){if(x===null)return;var d=e.changedTouches[0].clientX-x;x=null;if(Math.abs(d)>40)show(cur+((d>0)===rtl?1:-1));},{passive:true});})();</script>
 </body></html>
 
 
