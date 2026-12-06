@@ -175,7 +175,9 @@ section[id]{scroll-margin-top:12px}
 .mf-num--sm{font-size:inherit}
 .micro-grid{align-items:stretch}
 .micro-copy.micro-facts{display:flex;flex-direction:column;justify-content:space-between;padding:10px 0 36px}
-.mi-sum{margin:22px 0 0;padding-top:clamp(10px,1.8vh,16px);border-top:1px solid #EBD3A0;font-size:clamp(16px,1.4vw,19px);line-height:1.5}
+@media(max-width:900px){.micro-copy.micro-facts{padding-bottom:0}.micro-slide:has(.mi-agreed){padding-bottom:12px}.micro-slide:has(.mi-agreed) .micro-grid{margin-bottom:0}}
+.micro-copy .mi-sum{margin:clamp(10px,1.8vh,16px) 0 20px}
+.mi-sum{padding-top:clamp(10px,1.8vh,16px);border-top:1px solid #EBD3A0;font-size:clamp(16px,1.4vw,19px);line-height:1.5}
 .mi-sum strong{font-weight:800}
 .mi-agreed{margin:0;font-size:clamp(16px,1.4vw,19px);line-height:1.5}
 
