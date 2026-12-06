@@ -191,6 +191,8 @@ html[lang=ar] .q .orig,html[lang=ar] .q .orig *{font-family:Georgia,'Times New R
 <script src="/assets/to-top.js" defer></script>
 <script src="/assets/lightbox.js" defer></script>
 <link rel="stylesheet" href="/assets/site-scale.css">
+<style id="navfix">.mobonly{display:none}@media (max-width:1000px){.mobonly{display:inline!important}.navdd-m{display:none!important}.navdd.open .navdd-m{display:flex!important}.navdd-t{justify-content:space-between}.navdd-t svg{display:inline!important;width:14px;height:14px}.navdd.open .navdd-t svg{transform:rotate(180deg)}}</style>
+<script id="navfix-js">document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.navdd-t');if(t&&window.matchMedia('(max-width:1000px)').matches){e.preventDefault();e.stopPropagation();t.parentElement.classList.toggle('open');}},true);</script>
 </head><body>
 <div dir="rtl" style="font-family: 'Noto Sans Arabic', 'Heebo', system-ui, sans-serif; font-weight: 600; color: #3B1D12; background: #FFF4D6; font-size: 18px; line-height: 1.6; width: 100%">
 
