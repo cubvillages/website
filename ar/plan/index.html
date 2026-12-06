@@ -174,8 +174,11 @@ section[id]{scroll-margin-top:12px}
 .mf-num--sm{font-size:inherit}
 .micro-grid{align-items:stretch}
 .micro-copy.micro-facts{display:flex;flex-direction:column;justify-content:space-between;padding:10px 0 36px}
-.mi-sum{margin:0;padding-top:clamp(10px,1.8vh,16px);border-top:1px solid #EBD3A0;font-size:clamp(16px,1.4vw,19px);line-height:1.5}
+@media(max-width:900px){.micro-copy.micro-facts{padding-bottom:0}.micro-slide:has(.mi-agreed){padding-bottom:12px}.micro-slide:has(.mi-agreed) .micro-grid{margin-bottom:0}}
+.micro-copy .mi-sum{margin:clamp(10px,1.8vh,16px) 0 20px}
+.mi-sum{padding-top:clamp(10px,1.8vh,16px);border-top:1px solid #EBD3A0;font-size:clamp(16px,1.4vw,19px);line-height:1.5}
 .mi-sum strong{font-weight:800}
+.mi-agreed{margin:0;font-size:clamp(16px,1.4vw,19px);line-height:1.5}
 
 @media(max-width:900px){.problem-stat-group h3{font-size:18px}}
 .pbar{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
@@ -396,10 +399,11 @@ section[id]{scroll-margin-top:12px}
 <div class="mi-split"><div class="mi-h"><strong>60 ألف</strong><span>دونم للسكن</span></div><div class="mi-e"><strong>90 ألف</strong><span>دونم لمصادر الرزق</span></div></div>
 <p class="mi-lead"><strong>تحصل كل أسرة على دونمين للسكن وثلاثة دونمات لكسب الرزق</strong>، ولا يُشترط أن تكون القطعتان متجاورتين.</p>
 <ul class="mi-list">
-<li><strong>البناء العمودي على مراحل</strong> يتيح السكن للأهل وأبنائهم وبعض أحفادهم.</li>
+<li><strong>حلّ سكني لثلاثين عامًا على الأقل</strong> للأهل وأبنائهم وبعض أحفادهم، ببناء متراصّ يرتفع تدريجيًا.</li>
 <li><strong>المزرعة العائلية</strong> تتيح للأسرة إقامة مشاريع من مختلف الأنواع، أو تأجير الأرض، أو إنتاج الغذاء للاستهلاك المنزلي.</li>
 </ul>
 <p class="mi-sum">نتوقّع أن <strong>يؤدي تخصيص هذه الحيازات إلى إنشاء آلاف المشاريع الصغيرة في غضون بضع سنوات</strong>، وإلى انخفاض ملموس في الفقر والبطالة والجريمة، إلى جانب نتائج إيجابية أخرى.</p>
+<p class="mi-agreed">هذه هي الخطة المتفق عليها بين سكان القرى. لذلك يمكن تنفيذها بالتعاون خلال بضع سنوات.</p>
 </div>
 </div>
 </section>
