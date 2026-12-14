@@ -173,7 +173,11 @@ section[id]{scroll-margin-top:12px}
 .mf-num{display:block;min-width:0;margin-bottom:4px}
 .mf-num--sm{font-size:inherit}
 .micro-grid{align-items:stretch}
-.micro-copy.micro-facts{display:flex;flex-direction:column;justify-content:space-between;padding:10px 0 36px}
+.micro-copy.micro-facts{display:flex;flex-direction:column;justify-content:space-between;padding:10px 0}
+/* Round: every slide box spans the same width as the white cards (content width + 20px each side) */
+.fic-banner,.fuhari-hero,#cost>div:last-of-type,#benefits>div:last-of-type{margin-inline:-22px}
+@media(max-width:900px){.fic-banner,.fuhari-hero,#cost>div:last-of-type,#benefits>div:last-of-type{margin-inline:-14px}#cost,#benefits{padding-left:20px!important;padding-right:20px!important}}
+
 @media(max-width:900px){.micro-copy.micro-facts{padding-bottom:0}.micro-slide:has(.mi-agreed){padding-bottom:12px}.micro-slide:has(.mi-agreed) .micro-grid{margin-bottom:0}}
 .micro-copy .mi-sum{margin:clamp(10px,1.8vh,16px) 0 20px}
 .mi-sum{padding-top:clamp(10px,1.8vh,16px);border-top:1px solid #EBD3A0;font-size:clamp(16px,1.4vw,19px);line-height:1.5}
@@ -422,7 +426,7 @@ section[id]{scroll-margin-top:12px}
 <h2 id="benefits-title" style="font-family: 'Noto Sans Arabic', sans-serif; font-weight: 800; font-size: clamp(26px, 2.7vw, 36px); line-height: 1.2; margin: 0 0 clamp(12px, 2vh, 18px); color: #3B1D12">منافع اجتماعية واقتصادية</h2>
 <div style="position: relative; overflow: hidden; border-radius: 16px">
 <img src="/assets/img/benefits-bg.jpg" alt="" aria-hidden="true" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%">
-<div style="position: relative; margin: 36px clamp(12px, 2.4vw, 28px); background: rgba(255,255,255,0.84); border-radius: 14px; padding: clamp(38px, 6vh, 64px) clamp(14px, 2.6vw, 32px); box-shadow: 0 8px 28px rgba(59,29,18,0.14)">
+<div style="position: relative; margin: 86px clamp(12px, 2.4vw, 28px); background: rgba(255,255,255,0.66); border-radius: 14px; padding: clamp(38px, 6vh, 64px) clamp(14px, 2.6vw, 32px); box-shadow: 0 8px 28px rgba(59,29,18,0.14)">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(max(120px, 18%), 1fr)); gap: clamp(38px, 6vh, 64px) 18px"><div style="display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center"><img src="/assets/img/benefits/poverty.png" alt="" aria-hidden="true" loading="lazy" style="width: clamp(54px, 6.3vw, 93px); height: clamp(54px, 6.3vw, 93px); object-fit: contain; display: block"><div style="font-weight: 800; font-size: clamp(14px, 1.16vw, 17px); line-height: 1.25; color: #530E07">فقر أقل</div></div><div style="display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center"><img src="/assets/img/benefits/employment.png" alt="" aria-hidden="true" loading="lazy" style="width: clamp(54px, 6.3vw, 93px); height: clamp(54px, 6.3vw, 93px); object-fit: contain; display: block"><div style="font-weight: 800; font-size: clamp(14px, 1.16vw, 17px); line-height: 1.25; color: #530E07">تشغيل أكبر</div></div><div style="display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center"><img src="/assets/img/benefits/education.png" alt="" aria-hidden="true" loading="lazy" style="width: clamp(54px, 6.3vw, 93px); height: clamp(54px, 6.3vw, 93px); object-fit: contain; display: block"><div style="font-weight: 800; font-size: clamp(14px, 1.16vw, 17px); line-height: 1.25; color: #530E07">تعليم أفضل</div></div><div style="display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center"><img src="/assets/img/benefits/purchasing.png" alt="" aria-hidden="true" loading="lazy" style="width: clamp(54px, 6.3vw, 93px); height: clamp(54px, 6.3vw, 93px); object-fit: contain; display: block"><div style="font-weight: 800; font-size: clamp(14px, 1.16vw, 17px); line-height: 1.25; color: #530E07">قوة شرائية أكبر</div></div><div style="display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center"><img src="/assets/img/benefits/crime.png" alt="" aria-hidden="true" loading="lazy" style="width: clamp(54px, 6.3vw, 93px); height: clamp(54px, 6.3vw, 93px); object-fit: contain; display: block"><div style="font-weight: 800; font-size: clamp(14px, 1.16vw, 17px); line-height: 1.25; color: #530E07">انخفاض الجريمة</div></div><div style="display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center"><img src="/assets/img/benefits/tension.png" alt="" aria-hidden="true" loading="lazy" style="width: clamp(54px, 6.3vw, 93px); height: clamp(54px, 6.3vw, 93px); object-fit: contain; display: block"><div style="font-weight: 800; font-size: clamp(14px, 1.16vw, 17px); line-height: 1.25; color: #530E07">تخفيف التوتر مع الدولة</div></div><div style="display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center"><img src="/assets/img/benefits/councils.png" alt="" aria-hidden="true" loading="lazy" style="width: clamp(54px, 6.3vw, 93px); height: clamp(54px, 6.3vw, 93px); object-fit: contain; display: block"><div style="font-weight: 800; font-size: clamp(14px, 1.16vw, 17px); line-height: 1.25; color: #530E07">تعزيز المجالس</div></div><div style="display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center"><img src="/assets/img/benefits/heritage.png" alt="" aria-hidden="true" loading="lazy" style="width: clamp(54px, 6.3vw, 93px); height: clamp(54px, 6.3vw, 93px); object-fit: contain; display: block"><div style="font-weight: 800; font-size: clamp(14px, 1.16vw, 17px); line-height: 1.25; color: #530E07">الحفاظ على التراث</div></div><div style="display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center"><img src="/assets/img/benefits/tourism.png" alt="" aria-hidden="true" loading="lazy" style="width: clamp(54px, 6.3vw, 93px); height: clamp(54px, 6.3vw, 93px); object-fit: contain; display: block"><div style="font-weight: 800; font-size: clamp(14px, 1.16vw, 17px); line-height: 1.25; color: #530E07">مركز سياحي</div></div><div style="display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center"><img src="/assets/img/benefits/environment.png" alt="" aria-hidden="true" loading="lazy" style="width: clamp(54px, 6.3vw, 93px); height: clamp(54px, 6.3vw, 93px); object-fit: contain; display: block"><div style="font-weight: 800; font-size: clamp(14px, 1.16vw, 17px); line-height: 1.25; color: #530E07">تحسّن بيئي ملحوظ</div></div></div>
 </div>
 <div dir="auto" style="position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 16px 9px; background: linear-gradient(to top, rgba(18,10,4,0.62), rgba(18,10,4,0)); color: #FFFFFF; font-size: 14px; line-height: 1.2; text-align: left; text-shadow: 0 1px 4px rgba(0,0,0,0.6)">تصوّر: بليسنر للهندسة المعمارية</div>
@@ -430,37 +434,37 @@ section[id]{scroll-margin-top:12px}
 </section>
 
 <section id="gain" style="background: linear-gradient(180deg, #FFF4D6 0%, #EAF0D0 100%)">
-<div style="max-width: 1180px; margin: 0 auto; padding: clamp(28px, 4.4vh, 40px) 24px">
+<div style="max-width: 1180px; margin: 0 auto; padding: clamp(64px, 11vh, 92px) 24px">
 <div style="font-size: 16px; font-weight: 700; color: #2F6B2A; margin-bottom: 4px">08 · ماذا تربح الدولة</div>
-<h2 style="font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 800; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.2; margin: 0 0 12px">اقتصاد، لا صدقة</h2>
-<div style="background: #DCE8BE; border-inline-start: 6px solid #2F6B2A; border-radius: 10px; padding: 14px 20px; margin-bottom: 14px; color: #3B1D12">
+<h2 style="font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 800; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.2; margin: 0 0 18px">اقتصاد، لا صدقة</h2>
+<div style="background: #DCE8BE; border-inline-start: 6px solid #2F6B2A; border-radius: 10px; padding: 22px 26px; margin-bottom: 22px; color: #3B1D12">
 <p style="margin: 0; font-size: clamp(20px, 2vw, 26px); line-height: 1.3; font-weight: 800"><span style="color: #2F6B2A"><span dir="ltr">20–30</span> مليار ₪ في السنة:</span> الزيادة المقدَّرة في الناتج في النقب عند التطبيق الكامل لـ«خطة المجالس الإقليمية»</p>
 <p style="margin: 6px 0 0; font-size: 17px; line-height: 1.45">في ورقة الموقف التي قدّمها المجلس إلى الأحزاب وأصحاب القرار، يدعو المجلس الدولة إلى إجراء بحث اقتصادي معمّق في جميع البنود، للحصول على تقدير مدروس</p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 12px">
-<div style="background: #FFFFFF; border-radius: 12px; border-top: 5px solid #2F6B2A; padding: 10px 14px; box-shadow: 0 1px 6px rgba(59,29,18,0.08)">
-<div style="font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 800; font-size: 19px; line-height: 1.2; color: #B8451F">بناء بدل هدم البيوت</div>
-<p style="margin: 3px 0 0; font-size: 16px; line-height: 1.35">توفير مئات الملايين سنويًا للدولة والسكان، توتر أقل وإنتاجية اقتصادية أعلى</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 18px">
+<div style="background: #FFFFFF; border-radius: 12px; border-top: 5px solid #2F6B2A; padding: 22px 22px 24px; box-shadow: 0 1px 6px rgba(59,29,18,0.08)">
+<div style="font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 800; font-size: 20px; line-height: 1.2; color: #B8451F">بناء بدل هدم البيوت</div>
+<p style="margin: 6px 0 0; font-size: 17px; line-height: 1.4">توفير مئات الملايين سنويًا للدولة والسكان، توتر أقل وإنتاجية اقتصادية أعلى</p>
 </div>
-<div style="background: #FFFFFF; border-radius: 12px; border-top: 5px solid #2F6B2A; padding: 10px 14px; box-shadow: 0 1px 6px rgba(59,29,18,0.08)">
-<div style="font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 800; font-size: 19px; line-height: 1.2; color: #B8451F">إرساء أسس النجاح</div>
-<p style="margin: 3px 0 0; font-size: 16px; line-height: 1.35">أطر لآلاف أطفال الروضات الجالسين في البيت. كل شيكل يُستثمر يعيد <span dir="ltr">7–10</span> شواكل</p>
+<div style="background: #FFFFFF; border-radius: 12px; border-top: 5px solid #2F6B2A; padding: 22px 22px 24px; box-shadow: 0 1px 6px rgba(59,29,18,0.08)">
+<div style="font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 800; font-size: 20px; line-height: 1.2; color: #B8451F">إرساء أسس النجاح</div>
+<p style="margin: 6px 0 0; font-size: 17px; line-height: 1.4">أطر لآلاف أطفال الروضات الجالسين في البيت. كل شيكل يُستثمر يعيد <span dir="ltr">7–10</span> شواكل</p>
 </div>
-<div style="background: #FFFFFF; border-radius: 12px; border-top: 5px solid #2F6B2A; padding: 10px 14px; box-shadow: 0 1px 6px rgba(59,29,18,0.08)">
-<div style="font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 800; font-size: 19px; line-height: 1.2; color: #B8451F">تسرّب أقل، وتحصيل أعلى</div>
-<p style="margin: 3px 0 0; font-size: 16px; line-height: 1.35">مؤسسات تعليمية داخل القرى، وسلطات قوية قادرة على الاستثمار فيها</p>
+<div style="background: #FFFFFF; border-radius: 12px; border-top: 5px solid #2F6B2A; padding: 22px 22px 24px; box-shadow: 0 1px 6px rgba(59,29,18,0.08)">
+<div style="font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 800; font-size: 20px; line-height: 1.2; color: #B8451F">تسرّب أقل، وتحصيل أعلى</div>
+<p style="margin: 6px 0 0; font-size: 17px; line-height: 1.4">مؤسسات تعليمية داخل القرى، وسلطات قوية قادرة على الاستثمار فيها</p>
 </div>
-<div style="background: #FFFFFF; border-radius: 12px; border-top: 5px solid #2F6B2A; padding: 10px 14px; box-shadow: 0 1px 6px rgba(59,29,18,0.08)">
-<div style="font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 800; font-size: 19px; line-height: 1.2; color: #B8451F">إيرادات أرنونا للمجالس</div>
-<p style="margin: 3px 0 0; font-size: 16px; line-height: 1.35">حقول شمسية، مناطق صناعة وتشغيل، طرق تجارية، سياحة، زراعة وغير ذلك</p>
+<div style="background: #FFFFFF; border-radius: 12px; border-top: 5px solid #2F6B2A; padding: 22px 22px 24px; box-shadow: 0 1px 6px rgba(59,29,18,0.08)">
+<div style="font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 800; font-size: 20px; line-height: 1.2; color: #B8451F">إيرادات أرنونا للمجالس</div>
+<p style="margin: 6px 0 0; font-size: 17px; line-height: 1.4">حقول شمسية، مناطق صناعة وتشغيل، طرق تجارية، سياحة، زراعة وغير ذلك</p>
 </div>
-<div style="background: #FFFFFF; border-radius: 12px; border-top: 5px solid #2F6B2A; padding: 10px 14px; box-shadow: 0 1px 6px rgba(59,29,18,0.08)">
-<div style="font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 800; font-size: 19px; line-height: 1.2; color: #B8451F">تشغيل النساء والشباب</div>
-<p style="margin: 3px 0 0; font-size: 16px; line-height: 1.35">تعليم أفضل، أعمال محلية وبنى تحتية للمواصلات: عشرات آلاف دافعي الضرائب الجدد</p>
+<div style="background: #FFFFFF; border-radius: 12px; border-top: 5px solid #2F6B2A; padding: 22px 22px 24px; box-shadow: 0 1px 6px rgba(59,29,18,0.08)">
+<div style="font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 800; font-size: 20px; line-height: 1.2; color: #B8451F">تشغيل النساء والشباب</div>
+<p style="margin: 6px 0 0; font-size: 17px; line-height: 1.4">تعليم أفضل، أعمال محلية وبنى تحتية للمواصلات: عشرات آلاف دافعي الضرائب الجدد</p>
 </div>
-<div style="background: #FFFFFF; border-radius: 12px; border-top: 5px solid #2F6B2A; padding: 10px 14px; box-shadow: 0 1px 6px rgba(59,29,18,0.08)">
-<div style="font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 800; font-size: 19px; line-height: 1.2; color: #B8451F">تقليص الاغتراب والجريمة</div>
-<p style="margin: 3px 0 0; font-size: 16px; line-height: 1.35">الرضا عن السياسة، تقليص الأضرار الاقتصادية من جرائم الممتلكات، وتقليص العنف</p>
+<div style="background: #FFFFFF; border-radius: 12px; border-top: 5px solid #2F6B2A; padding: 22px 22px 24px; box-shadow: 0 1px 6px rgba(59,29,18,0.08)">
+<div style="font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 800; font-size: 20px; line-height: 1.2; color: #B8451F">تقليص الاغتراب والجريمة</div>
+<p style="margin: 6px 0 0; font-size: 17px; line-height: 1.4">الرضا عن السياسة، تقليص الأضرار الاقتصادية من جرائم الممتلكات، وتقليص العنف</p>
 </div>
 </div>
 </div>
