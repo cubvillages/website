@@ -30,7 +30,7 @@ EN = {
  'אל־עראקיב': 'Al-Araqib', 'אל־פוח׳ארי': 'Al-Fukhari', 'כרכור': 'Karkur',
  'אל־מזרעה (אל־שהבא)': "Al-Mazra'a (Ash-Shahba)", 'אל־חומרה': 'Al-Humra', 'ח׳רבת זבאלה': 'Khirbet Zabbala',
  'א־סר': 'As-Sirr', 'תל ערד מזרח': 'Tal Arad East', 'אבו קרינאת (אם מתנאן)': 'Abu Qrenat (Umm Mitnan)',
- 'תל ערד מערב': 'Tal Arad West',
+ 'תל ערד מערב': 'Tal Arad West', 'אום אל־חיראן': 'Umm al-Hiran',
 }
 assert set(EN) == set(XY), set(XY) ^ set(EN)
 
@@ -109,6 +109,8 @@ def name(he, lg):
 
 def popline(he, lg):
     t = L[lg]
+    if status.get(he) == 'd':
+        return ''
     if he in POP:
         return t['pop'].format(n=f'{POP[he]:,}')
     if he in SHARED:
@@ -191,7 +193,7 @@ function esc(s){{return String(s).replace(/[&<>"]/g,function(c){{return {{'&':'&
 D.forEach(function(d){{
  var m=L.circleMarker(d.c,{{radius:7,color:'#fff',weight:2,fillColor:COL[d.s],fillOpacity:.95}}).addTo(map);
  m.bindTooltip(esc(d.n),{{permanent:true,direction:'top',offset:[0,-8],className:'vl'}});
- m.bindPopup('<div class="vcard"><b>'+esc(d.n)+'</b><span class="vst"><i style="background:'+COL[d.s]+'"></i>'+esc(ST[d.s])+'</span><span class="vpop">'+esc(d.p)+'</span></div>',{{closeButton:true,autoPanPadding:[30,30]}});
+ m.bindPopup('<div class="vcard"><b>'+esc(d.n)+'</b><span class="vst"><i style="background:'+COL[d.s]+'"></i>'+esc(ST[d.s])+'</span>'+(d.p?'<span class="vpop">'+esc(d.p)+'</span>':'')+'</div>',{{closeButton:true,autoPanPadding:[30,30]}});
  mk[d.n]=m;
 }});
 function lbl(){{el.classList.toggle('showlbl',map.getZoom()>=11);}}
