@@ -4,8 +4,8 @@ SITE = '/home/claude/website'
 XY = json.load(open('/home/claude/website/tools/villages_xy.json', encoding='utf-8'))
 HE2AR = json.load(open('/home/claude/website/tools/villages_he2ar.json', encoding='utf-8'))
 
-src = open(f'{SITE}/mapping/index.html', encoding='utf-8').read()
-V = json.loads(re.search(r'(?:const|var|let)\s+V\s*=\s*(\{.*?\});', src, re.S).group(1))
+META = json.load(open(f'{SITE}/tools/villages_meta.json', encoding='utf-8'))
+V = META['V']
 STATUS_KEY = {'לא מוכרים': 'u', 'מוכרים (אל־קסום ונווה מדבר)': 'r', 'בהליכי הכרה או הקמה': 'p', 'הוחרבו': 'd'}
 status = {}
 for g, names in V.items():
@@ -50,9 +50,8 @@ SHARED = {  # name -> (figure, partner)
  'עבדה': (1600, 'סהל אלבגאר'), 'סהל אלבגאר': (1600, 'עבדה'),
 }
 
-CITIES_HE = json.loads(re.search(r'\[\s*\[\s*"באר שבע".*?\]\s*\]', src, re.S).group(0))
-ar_src = open(f'{SITE}/ar/mapping/index.html', encoding='utf-8').read()
-CITIES_AR = json.loads(re.search(r'\[\s*\[\s*"بئر السبع".*?\]\s*\]', ar_src, re.S).group(0))
+CITIES_HE = META['cities_he']
+CITIES_AR = META['cities_ar']
 CITIES_EN_NAMES = ['Beersheba', 'Dimona', 'Arad', 'Yeruham', 'Ofakim', 'Netivot', 'Sderot', 'Kiryat Gat', 'Rahat',
                    'Hura', 'Kuseife', 'Tel Sheva', "Ar'ara BaNegev", 'Lakiya', 'Segev Shalom']
 CITIES_EN = [[n, c[1], c[2]] for n, c in zip(CITIES_EN_NAMES, CITIES_HE)]
