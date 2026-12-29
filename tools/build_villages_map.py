@@ -70,7 +70,7 @@ L = {
   cimgalt='שרטוט המועצות האזוריות המוצעות: אל־קסום, בקעת באר שבע ונווה מדבר', clink='לתוכנית המועצות האזוריות',
   listh='כל הכפרים', src='מספרי התושבים: אומדן המועצה, 2024. המעמד מעודכן לנובמבר 2026. צילום אוויר: Esri, Vantor, Earthstar Geographics',
   maparia='מפת צילום אוויר של הכפרים הבדואיים בנגב', lang='שפה',
-  nav='מפת הכפרים', planhref='/plan/', zoomin='התקרבו כדי לראות את שמות הכפרים'),
+  nav='מפת הכפרים', planhref='/plan/', all='הכל', filter='סינון לפי מעמד', zoomin='התקרבו כדי לראות את שמות הכפרים'),
  'ar': dict(
   dir='rtl', pre='/ar/', title='خريطة القرى | المجلس من أجل القرى البدوية غير المعترف بها',
   desc='كل القرى البدوية في النقب على خريطة واحدة: أين تقع، ما مكانتها وكم يسكن فيها',
@@ -84,7 +84,7 @@ L = {
   cimgalt='رسم المجالس الإقليمية المقترحة: القسوم وسهل بئر السبع ونافيه مدبار', clink='إلى خطة المجالس الإقليمية',
   listh='كل القرى', src='أعداد السكان: تقدير المجلس، 2024. المكانة محدّثة حتى تشرين الثاني 2026. صورة جوية: Esri, Vantor, Earthstar Geographics',
   maparia='خريطة صور جوية للقرى البدوية في النقب', lang='اللغة',
-  nav='خريطة القرى', planhref='/ar/plan/', zoomin='قرّبوا الخريطة لرؤية أسماء القرى'),
+  nav='خريطة القرى', planhref='/ar/plan/', all='الكل', filter='تصفية حسب المكانة', zoomin='قرّبوا الخريطة لرؤية أسماء القرى'),
  'en': dict(
   dir='ltr', pre='/en/', title='Village Map | The Council for the Unrecognized Bedouin Villages',
   desc='All the Bedouin villages in the Negev on one map: where they are, their status and how many people live there',
@@ -98,7 +98,7 @@ L = {
   cimgalt='Drawing of the proposed regional councils: Al-Kasom, Beersheba Valley and Neve Midbar', clink='To the Regional Councils Plan',
   listh='All villages', src="Population figures: Council estimate, 2024. Status updated to November 2026. Aerial imagery: Esri, Vantor, Earthstar Geographics",
   maparia='Aerial map of the Bedouin villages in the Negev', lang='Language',
-  nav='Village Map', planhref='/en/plan/', zoomin='Zoom in to see the village names'),
+  nav='Village Map', planhref='/en/plan/', all='All', filter='Filter by status', zoomin='Zoom in to see the village names'),
 }
 COLORS = {'u': '#B8451F', 'r': '#2F6B2A', 'p': '#C58A00', 'd': '#6B6B6B'}
 
@@ -149,12 +149,12 @@ def build(lg):
     coll = {'he': 'he', 'ar': 'ar', 'en': 'en'}[lg]
     data.sort(key=lambda d: d['n'])
     cities = CITIES_HE if lg == 'he' else CITIES_AR if lg == 'ar' else CITIES_EN
-    legend = ''.join(f'<li><i style="background:{COLORS[k]}"></i>{t["stp"][k]}</li>' for k in 'urpd')
+    legend = f'<li><button type="button" data-s="all" aria-pressed="true" class="on">{t["all"]}</button></li>' + ''.join(f'<li><button type="button" data-s="{k}" aria-pressed="false"><i style="background:{COLORS[k]}"></i>{t["stp"][k]}</button></li>' for k in 'urpd')
     groups = ''
     for k in 'urpd':
         items = [d for d in data if d['s'] == k]
         lis = ''.join(f'<li><button type="button" data-v="{html.escape(d["n"])}">{html.escape(d["n"])}</button></li>' for d in items)
-        groups += f'<div class="vg"><h3><i style="background:{COLORS[k]}"></i>{t["stp"][k]} <span>{len(items)}</span></h3><ul>{lis}</ul></div>'
+        groups += f'<div class="vg" data-s="{k}"><h3><i style="background:{COLORS[k]}"></i>{t["stp"][k]} <span>{len(items)}</span></h3><ul>{lis}</ul></div>'
     main = f'''<main id="top" class="vm">
 <section class="vm-hero">
 <div class="kick">{t["kick"]}</div>
@@ -164,12 +164,10 @@ def build(lg):
 <section class="vm-mapwrap" aria-label="{t["maparia"]}">
 <div class="vm-tools">
 <div class="vm-search"><input type="search" id="vq" placeholder="{t["search"]}" aria-label="{t["search"]}" autocomplete="off" list="vlist"><datalist id="vlist">{''.join(f'<option value="{html.escape(d["n"])}">' for d in data)}</datalist><span id="vnores" role="status"></span></div>
-<button type="button" class="vm-cbtn" id="vcbtn" aria-expanded="false" aria-controls="vcpanel">{t["councils"]}</button>
 </div>
 <div class="vm-map"><div id="vmap" role="application" aria-label="{t["maparia"]}"></div>
-<div class="vm-cpanel" id="vcpanel" hidden><button type="button" class="vm-x" id="vcx" aria-label="{t["close"]}">×</button><h2>{t["ctitle"]}</h2><img src="/assets/img/councils-expanded.webp" alt="{t["cimgalt"]}" loading="lazy"><p>{t["ctext"]}</p><a href="{t["planhref"]}">{t["clink"]}</a></div>
 </div>
-<ul class="vm-legend">{legend}</ul>
+<ul class="vm-legend" aria-label="{t["filter"]}">{legend}</ul>
 <p class="vm-hint">{t["zoomin"]}</p>
 </section>
 <section class="vm-list" aria-labelledby="vlh">
@@ -198,16 +196,18 @@ D.forEach(function(d){{
 }});
 function lbl(){{el.classList.toggle('showlbl',map.getZoom()>=11);}}
 map.on('zoomend',lbl);lbl();
-function go(n){{var m=mk[n];if(!m)return false;map.flyTo(m.getLatLng(),13,{{duration:.8}});setTimeout(function(){{m.openPopup();}},850);el.scrollIntoView({{behavior:'smooth',block:'center'}});return true;}}
+function go0(n){{var m=mk[n];if(!m)return false;map.flyTo(m.getLatLng(),13,{{duration:.8}});setTimeout(function(){{m.openPopup();}},850);el.scrollIntoView({{behavior:'smooth',block:'center'}});return true;}}
 var q=document.getElementById('vq'),nr=document.getElementById('vnores');
 function find(v){{v=v.trim();if(!v)return null;var lo=v.toLowerCase();var ex=D.filter(function(d){{return d.n.toLowerCase()===lo;}});if(ex.length)return ex[0].n;var p=D.filter(function(d){{return d.n.toLowerCase().indexOf(lo)>=0;}});return p.length?p[0].n:null;}}
 q.addEventListener('change',function(){{var n=find(q.value);nr.textContent=n?'':{json.dumps(t["nores"], ensure_ascii=False)};if(n)go(n);}});
 q.addEventListener('keydown',function(e){{if(e.key==='Enter'){{e.preventDefault();var n=find(q.value);nr.textContent=n?'':{json.dumps(t["nores"], ensure_ascii=False)};if(n)go(n);}}}});
+var cur='all';var fb=document.querySelectorAll('.vm-legend button');
+function filt(k){{cur=k;fb.forEach(function(b){{var on=b.getAttribute('data-s')===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');}});
+ D.forEach(function(d){{var m=mk[d.n];var show=(k==='all'||d.s===k);if(show&&!map.hasLayer(m))m.addTo(map);if(!show&&map.hasLayer(m))map.removeLayer(m);}});
+ document.querySelectorAll('.vg').forEach(function(g){{g.hidden=!(k==='all'||g.getAttribute('data-s')===k);}});}}
+fb.forEach(function(b){{b.addEventListener('click',function(){{var k=b.getAttribute('data-s');filt(k===cur&&k!=='all'?'all':k);}});}});
+function go(n){{var d=D.filter(function(x){{return x.n===n;}})[0];if(d&&cur!=='all'&&d.s!==cur)filt('all');return go0(n);}}
 document.querySelectorAll('.vgs button').forEach(function(b){{b.addEventListener('click',function(){{go(b.getAttribute('data-v'));}});}});
-var cb=document.getElementById('vcbtn'),cp=document.getElementById('vcpanel'),cx=document.getElementById('vcx');
-function cset(o){{cp.hidden=!o;cb.setAttribute('aria-expanded',o?'true':'false');cb.classList.toggle('on',o);}}
-cb.addEventListener('click',function(){{cset(cp.hidden);}});cx.addEventListener('click',function(){{cset(false);cb.focus();}});
-document.addEventListener('keydown',function(e){{if(e.key==='Escape'&&!cp.hidden)cset(false);}});
 }})();
 </script>'''
     out = head + pre_main + main + post_main
@@ -239,8 +239,12 @@ CSS = '''<style>
 .vm-cpanel p{margin:10px 0;font-size:15px;line-height:1.6;color:#4F3226}
 .vm-cpanel a{display:inline-block;background:#F5B321;color:#3B1D12;font-weight:800;text-decoration:none;padding:10px 22px;border-radius:999px}
 .vm-x{position:absolute;top:10px;inset-inline-end:12px;width:36px;height:36px;border-radius:50%;border:0;background:#FFF4D6;color:#3B1D12;font-size:24px;line-height:1;cursor:pointer}
-.vm-legend{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:#4F3226}
-.vm-legend li,.vg h3{display:flex;align-items:center;gap:7px}
+.vm-legend{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;font-size:14px;color:#4F3226}
+.vm-legend li{display:flex}.vg h3{display:flex;align-items:center;gap:7px}
+.vm-legend button{font:inherit;font-size:14px;display:flex;align-items:center;gap:7px;background:#FFFFFF;border:1px solid #EBD3A0;border-radius:999px;padding:6px 13px;color:#4F3226;cursor:pointer}
+.vm-legend button:hover{border-color:#B8451F}
+.vm-legend button.on{background:#3B1D12;border-color:#3B1D12;color:#FFFFFF;font-weight:700}
+.vm-legend button:focus-visible{outline:3px solid #F5B321;outline-offset:2px}
 .vm-legend i,.vg h3 i,.vst i{width:12px;height:12px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);flex:none;display:inline-block}
 .vm-hint{margin:6px 0 0;font-size:13px;color:#6B4A3A}
 .vm-list{margin-top:30px}
